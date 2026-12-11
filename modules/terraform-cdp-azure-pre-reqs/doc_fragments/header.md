@@ -11,3 +11,6 @@ The [examples](./examples) directory has example Azure Cloud Service Provider de
 * `ex02-existing-rg` uses a pre-existing Azure resource group.
 
 In each directory an example `terraform.tfvars.sample` values file is included to show input variable values.
+
+For cross-account application password expiry, optional scheduled rotation,
+and migration guidance, see the [Azure credential prerequisites module](../terraform-azure-cred-permissions/README.md#application-password-expiry-and-rotation).

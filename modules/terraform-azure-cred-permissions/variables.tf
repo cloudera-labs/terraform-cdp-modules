@@ -68,9 +68,35 @@ variable "xaccount_app_role_assignments" {
 
 variable "xaccount_app_password_end_date_relative" {
   type        = string
-  description = "The relative duration for which the password (client secret) for the Cross Account application is valid."
+  description = "Deprecated. Must be null; use xaccount_app_password_end_date or omit it to use the Azure default."
+  default     = null
 
-  default = "17520h" #expire in 2 years
+  validation {
+    condition     = var.xaccount_app_password_end_date_relative == null
+    error_message = "xaccount_app_password_end_date_relative is no longer supported. Use xaccount_app_password_end_date or omit it to use the Azure default."
+  }
+}
+
+variable "xaccount_app_password_end_date" {
+  type        = string
+  description = "Absolute RFC3339 expiry for the generated application password, or null to use the Azure default."
+  default     = null
+
+  validation {
+    condition     = var.xaccount_app_password_end_date == null ? true : can(formatdate("", var.xaccount_app_password_end_date))
+    error_message = "xaccount_app_password_end_date must be a valid RFC3339 timestamp or null."
+  }
+}
+
+variable "xaccount_app_password_rotation_days" {
+  type        = number
+  description = "Interval in whole days for scheduled application password replacement, or null to disable it."
+  default     = null
+
+  validation {
+    condition     = var.xaccount_app_password_rotation_days == null ? true : var.xaccount_app_password_rotation_days > 0 && floor(var.xaccount_app_password_rotation_days) == var.xaccount_app_password_rotation_days
+    error_message = "xaccount_app_password_rotation_days must be a positive whole number or null."
+  }
 }
 
 # ------- Support for existing Cross Account Role -------

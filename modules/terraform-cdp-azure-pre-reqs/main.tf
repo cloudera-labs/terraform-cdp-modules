@@ -208,9 +208,11 @@ resource "azurerm_private_dns_zone_virtual_network_link" "flexible_server_vnet_l
 module "azure_cloudera_cred_permissions" {
   source = "../terraform-azure-cred-permissions"
 
-  xaccount_app_name             = local.xaccount_app_name
-  azure_subscription_id         = data.azurerm_subscription.current.subscription_id
-  xaccount_app_role_assignments = var.xaccount_app_role_assignments
+  xaccount_app_name                   = local.xaccount_app_name
+  azure_subscription_id               = data.azurerm_subscription.current.subscription_id
+  xaccount_app_role_assignments       = var.xaccount_app_role_assignments
+  xaccount_app_password_end_date      = var.xaccount_app_password_end_date
+  xaccount_app_password_rotation_days = var.xaccount_app_password_rotation_days
 
   existing_xaccount_app_client_id = var.existing_xaccount_app_client_id
   existing_xaccount_app_pword     = var.existing_xaccount_app_pword
