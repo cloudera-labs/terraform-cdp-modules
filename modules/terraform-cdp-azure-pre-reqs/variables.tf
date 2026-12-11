@@ -824,6 +824,18 @@ variable "existing_backup_storage_container" {
   default = null
 }
 
+variable "xaccount_app_password_end_date" {
+  type        = string
+  description = "Absolute RFC3339 expiry for the generated application password, or null to use the Azure default. See the Azure credential prerequisites module for rotation guidance."
+  default     = null
+}
+
+variable "xaccount_app_password_rotation_days" {
+  type        = number
+  description = "Interval in whole days for scheduled application password replacement, or null to disable it. See the Azure credential prerequisites module for rotation guidance."
+  default     = null
+}
+
 # ------- Support for existing Authz resources -------
 # Cross Account Application
 variable "existing_xaccount_app_client_id" {

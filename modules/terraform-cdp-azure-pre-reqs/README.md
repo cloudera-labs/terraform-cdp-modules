@@ -13,6 +13,9 @@ The [examples](./examples) directory has example Azure Cloud Service Provider de
 
 In each directory an example `terraform.tfvars.sample` values file is included to show input variable values.
 
+For cross-account application password expiry, optional scheduled rotation,
+and migration guidance, see the [Azure credential prerequisites module](../terraform-azure-cred-permissions/README.md#application-password-expiry-and-rotation).
+
 ## Requirements
 
 | Name | Version |
@@ -130,6 +133,8 @@ In each directory an example `terraform.tfvars.sample` values file is included t
 | <a name="input_vnet_cidr"></a> [vnet\_cidr](#input\_vnet\_cidr) | VNet CIDR Block. Required if create\_vnet is true. | `string` | `"10.10.0.0/16"` | no |
 | <a name="input_vnet_name"></a> [vnet\_name](#input\_vnet\_name) | VNet name | `string` | `null` | no |
 | <a name="input_xaccount_app_name"></a> [xaccount\_app\_name](#input\_xaccount\_app\_name) | Cross account application name within Azure Active Directory | `string` | `null` | no |
+| <a name="input_xaccount_app_password_end_date"></a> [xaccount\_app\_password\_end\_date](#input\_xaccount\_app\_password\_end\_date) | Absolute RFC3339 expiry for the generated application password, or null to use the Azure default. See the Azure credential prerequisites module for rotation guidance. | `string` | `null` | no |
+| <a name="input_xaccount_app_password_rotation_days"></a> [xaccount\_app\_password\_rotation\_days](#input\_xaccount\_app\_password\_rotation\_days) | Interval in whole days for scheduled application password replacement, or null to disable it. See the Azure credential prerequisites module for rotation guidance. | `number` | `null` | no |
 | <a name="input_xaccount_app_role_assignments"></a> [xaccount\_app\_role\_assignments](#input\_xaccount\_app\_role\_assignments) | List of Role Assignments for the Cross Account Service Principal. If scope is not specified then scope is set to var.azure\_subscription\_id | <pre>list(object({<br/>    role        = string<br/>    description = string<br/>    scope       = optional(string)<br/>    })<br/>  )</pre> | <pre>[<br/>  {<br/>    "description": "Contributor Role to Cross Account Service Principal at Subscription Level",<br/>    "role": "Contributor"<br/>  }<br/>]</pre> | no |
 
 ## Outputs

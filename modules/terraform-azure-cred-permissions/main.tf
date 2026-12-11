@@ -45,11 +45,20 @@ resource "azurerm_role_assignment" "cdp_xaccount_role" {
   description = each.value.description
 }
 
+resource "time_rotating" "xaccount_password" {
+  count = local.create_xaccount_resources && var.xaccount_app_password_rotation_days != null ? 1 : 0
+
+  rotation_days = var.xaccount_app_password_rotation_days
+}
+
 # Create Application password (client secret)
 resource "azuread_application_password" "cdp_xaccount_app_password" {
 
   count = local.create_xaccount_resources ? 1 : 0
 
-  application_id    = azuread_application.cdp_xaccount_app[0].id
-  end_date_relative = var.xaccount_app_password_end_date_relative
+  application_id = azuread_application.cdp_xaccount_app[0].id
+  end_date       = var.xaccount_app_password_end_date
+  rotate_when_changed = var.xaccount_app_password_rotation_days == null ? null : {
+    rotation = time_rotating.xaccount_password[0].id
+  }
 }
